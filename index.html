@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <meta name="description" content="TikTok ThankYou Chain - Tri Ân Đặc Biệt">
+    <title>ThankYou Chain | Tri Ân TikTok</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* ========== ENHANCED CSS ========== */
+        :root {
+            --primary: #fe2c55;
+            --primary-dark: #e61e46;
+            --primary-light: #ff6b6b;
+            --secondary: #ff8c42;
+            --dark: #0a0a0a;
+            --dark-card: rgba(12, 12, 20, 0.75);
+            --light: #ffffff;
+            --gray: #b0b0b0;
+            --glass-border: rgba(255,255,255,0.12);
+            --glow: 0 0 15px rgba(254,44,85,0.5);
+            --transition-smooth: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #050508;
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* animated gradient bg */
+        .bg-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 30% 10%, rgba(254,44,85,0.2) 0%, rgba(5,5,8,1) 80%);
+            z-index: 0;
+            animation: breath 8s ease-in-out infinite;
+        }
+
+        @keyframes breath {
+            0% { opacity: 0.7; transform: scale(1);}
+            50% { opacity: 1; transform: scale(1.02);}
+            100% { opacity: 0.7; transform: scale(1);}
+        }
+
+        /* particle canvas */
+        .bg-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .flame-canvas {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 320px;
+            z-index: 1;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .flame-canvas.active {
+            opacity: 0.7;
+        }
+
+        /* header glass */
+        .header {
+            position: relative;
+            z-index: 20;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            max-width: 1400px;
+            margin: 0 auto;
+            backdrop-filter: blur(12px);
+            background: rgba(10,10,18,0.4);
+            border-radius: 60px;
+            margin-top: 20px;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-icon {
+            position: relative;
+        }
+
+        .logo-icon i:first-child {
+            font-size: 34px;
+            filter: drop-shadow(0 0 6px var(--primary));
+        }
+
+        .heartbeat {
+            position: absolute;
+            top: -6px;
+            right: -10px;
+            font-size: 14px;
+            color: var(--primary);
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+            0%,100%{ transform: scale(1); opacity:1;}
+            50%{ transform: scale(1.25); opacity:0.8;}
+        }
+
+        .logo-text h1 {
+            font-size: 26px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .logo-text h1 span {
+            color: var(--primary);
+            -webkit-text-fill-color: var(--primary);
+        }
+
+        .mode-toggle {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            padding: 10px 28px;
+            border-radius: 50px;
+            color: white;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+            box-shadow: 0 4px 12px rgba(254,44,85,0.3);
+        }
+
+        .mode-toggle:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: var(--glow);
+        }
+
+        /* hero */
+        .hero {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 100px 20px 120px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255,255,255,0.08);
+            backdrop-filter: blur(12px);
+            padding: 8px 24px;
+            border-radius: 60px;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.2);
+            animation: float 3s infinite;
+        }
+
+        @keyframes float {
+            0%,100%{ transform: translateY(0);}
+            50%{ transform: translateY(-6px);}
+        }
+
+        .hero-title {
+            font-size: 72px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary), var(--secondary), #ffbc6e);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: shimmer 3s linear infinite;
+        }
+
+        @keyframes shimmer {
+            0% { background-position: 0% 50%;}
+            100% { background-position: 200% 50%;}
+        }
+
+        .hero-desc {
+            font-size: 18px;
+            color: #ccc;
+            margin-bottom: 40px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 24px;
+            justify-content: center;
+            margin-bottom: 70px;
+        }
+
+        .btn-primary, .btn-outline {
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            backdrop-filter: blur(4px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border: none;
+            color: white;
+            box-shadow: 0 8px 20px rgba(254,44,85,0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-4px) scale(1.03);
+            box-shadow: 0 15px 30px rgba(254,44,85,0.6);
+        }
+
+        .btn-outline {
+            background: rgba(255,255,255,0.05);
+            border: 1.5px solid var(--primary);
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: var(--glow);
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, var(--primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* glass card */
+        .thankyou-card, .form-card, .info-card, .manage-section {
+            background: var(--dark-card);
+            backdrop-filter: blur(18px);
+            border-radius: 36px;
+            border: 1px solid var(--glass-border);
+            transition: var(--transition-smooth);
+        }
+
+        .form-card:hover, .info-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(254,44,85,0.5);
+        }
+
+        /* loading animation new */
+        .loading-spinner i {
+            font-size: 70px;
+            color: var(--primary);
+            animation: spinPulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes spinPulse {
+            0% { transform: scale(0.9); opacity: 0.6;}
+            50% { transform: scale(1.2); opacity: 1; text-shadow: 0 0 20px var(--primary);}
+            100% { transform: scale(0.9); opacity: 0.6;}
+        }
+
+        /* music list enhanced */
+        .music-item {
+            transition: all 0.25s;
+        }
+
+        .music-item:hover {
+            background: rgba(254,44,85,0.2);
+            transform: translateX(8px);
+        }
+
+        /* floating music wave */
+        .music-wave {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .music-wave span {
+            width: 4px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 4px;
+            animation: waveBoost 0.8s infinite alternate;
+        }
+
+        @keyframes waveBoost {
+            0% { height: 12px; opacity: 0.6;}
+            100% { height: 32px; opacity: 1;}
+        }
+
+        /* toast modern */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 12px 28px;
+            color: white;
+            font-weight: 500;
+            z-index: 2000;
+            opacity: 0;
+            transition: all 0.4s ease;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* modal preview enhanced */
+        #previewModal > div {
+            animation: modalZoom 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        @keyframes modalZoom {
+            from { opacity: 0; transform: scale(0.95);}
+            to { opacity: 1; transform: scale(1);}
+        }
+
+        /* chain cards */
+        .chain-card {
+            transition: all 0.25s;
+        }
+
+        .chain-card:hover {
+            background: rgba(254,44,85,0.15);
+            transform: translateX(8px);
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 42px; }
+            .hero-buttons { flex-direction: column; align-items: center; gap: 16px; }
+            .header { margin: 12px 16px; padding: 12px 20px; }
+            .mode-toggle span { display: inline-block; }
+            .create-grid { grid-template-columns: 1fr; }
+            .recipient-name { font-size: 26px; }
+            .hero-stats { gap: 32px; }
+        }
+
+        /* intro animation */
+        .app {
+            animation: pageEnter 0.8s ease-out;
+        }
+
+        @keyframes pageEnter {
+            from { opacity: 0; transform: translateY(20px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* button micro interaction */
+        button:active {
+            transform: scale(0.97);
+        }
+
+        .chain-days-badge {
+            backdrop-filter: blur(8px);
+            background: rgba(0,0,0,0.5);
+            padding: 6px 18px;
+            border-radius: 40px;
+        }
+
+        .btn-submit, .btn-preview, .btn-quick {
+            transition: all 0.2s;
+        }
+        .btn-submit:active, .btn-preview:active {
+            transform: scale(0.96);
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e1e2a;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+
+        /* 3d hover card effect for form */
+        .form-card, .info-card {
+            transform-style: preserve-3d;
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-gradient"></div>
+    <canvas id="particles" class="bg-particles"></canvas>
+    <canvas id="flameCanvas" class="flame-canvas"></canvas>
+    
+    <div class="app">
+        <header class="header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fab fa-tiktok"></i>
+                    <i class="fas fa-heart heartbeat"></i>
+                </div>
+                <div class="logo-text">
+                    <h1>ThankYou<span>Chain</span></h1>
+                    <p>Tri Ân TikTok</p>
+                </div>
+            </div>
+            <button id="toggleModeBtn" class="mode-toggle">
+                <i class="fas fa-gift"></i>
+                <span>Tạo Tri Ân</span>
+            </button>
+        </header>
+        
+        <section class="hero" id="heroSection">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <i class="fas fa-fire"></i> #ThankYouChain
+                </div>
+                <h1 class="hero-title">
+                    Gửi Lời <span class="gradient-text">Tri Ân</span><br>
+                    Đến Người Quan Trọng
+                </h1>
+                <p class="hero-desc">
+                    Tạo trang tri ân TikTok cá nhân hóa với ảnh, nhạc và lời chúc<br>
+                    Chỉ với vài bước đơn giản
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" id="heroCreateBtn">
+                        <i class="fas fa-plus-circle"></i> Tạo Ngay
+                    </button>
+                    <button class="btn-outline" id="heroViewBtn">
+                        <i class="fas fa-eye"></i> Xem Mẫu
+                    </button>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number" id="statCount">0</div>
+                    <div class="stat-label">Tri Ân Đã Gửi</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">❤️</div>
+                    <div class="stat-label">Yêu Thương</div>
+                </div>
+            </div>
+        </section>
+        
+        <div id="viewMode" class="view-mode" style="display: none;">
+            <div class="thankyou-card" id="thankyouCard">
+                <div class="loading-state" id="loadingState">
+                    <div class="loading-spinner">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <p>Đang tải thông tin tri ân...</p>
+                </div>
+                <div id="thankyouContent" style="display: none;"></div>
+                <div id="errorState" class="error-state" style="display: none;">
+                    <i class="fas fa-heart-broken"></i>
+                    <h2>Chưa Có Lời Tri Ân</h2>
+                    <p>Hãy tạo một lời tri ân dành riêng cho bạn</p>
+                    <button class="btn-primary" id="backToCreateBtn">
+                        <i class="fas fa-gift"></i> Tạo Tri Ân Ngay
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="createMode" class="create-mode" style="display: none;">
+            <div class="create-container">
+                <div class="create-header">
+                    <h2><i class="fab fa-tiktok"></i> Tạo Chuỗi Tri Ân</h2>
+                    <p>Điền thông tin để gửi lời cảm ơn đến người đặc biệt</p>
+                </div>
+                <div class="create-grid">
+                    <div class="form-card">
+                        <form id="createForm">
+                            <div class="input-group">
+                                <label><i class="fab fa-tiktok"></i> TikTok Username *</label>
+                                <input type="text" id="tiktokUsername" placeholder="@username" required>
+                                <small>Link sẽ là: yoursite.com/#@username</small>
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fas fa-user"></i> Tên Người Nhận *</label>
+                                <input type="text" id="recipientName" placeholder="VD: Nguyễn Văn A" required>
+                            </div>
+                            <div class="input-row">
+                                <div class="input-group half">
+                                    <label><i class="fas fa-calendar"></i> Ngày Bắt Đầu</label>
+                                    <input type="date" id="startDate">
+                                </div>
+                                <div class="input-group half">
+                                    <label><i class="fas fa-fire"></i> Số Ngày Chuỗi</label>
+                                    <input type="number" id="chainDays" placeholder="VD: 30" min="1" max="365" value="30">
+                                    <small>🔥 Màu sắc thay đổi theo số ngày</small>
+                                </div>
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fas fa-heart"></i> Lời Chúc</label>
+                                <textarea id="message" rows="4" placeholder="Gửi đến bạn... Cảm ơn vì đã..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label><i class="fas fa-image"></i> Ảnh Kỷ Niệm (URL)</label>
+                                <input type="url" id="imageUrl" placeholder="https://example.com/image.jpg">
+                                <small>📸 Nhập link ảnh từ internet (Imgur, Pinterest, v.v...)</small>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-submit">
+                                    <i class="fas fa-save"></i> Lưu & Tạo Link
+                                </button>
+                                <button type="button" class="btn-preview" id="previewBtn">
+                                    <i class="fas fa-eye"></i> Xem Trước
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="info-card">
+                        <div class="quick-create">
+                            <h3><i class="fas fa-bolt"></i> Tạo Nhanh</h3>
+                            <div class="quick-input">
+                                <input type="text" id="quickUsername" placeholder="Nhập @username">
+                                <button id="quickFillBtn" class="btn-quick">
+                                    <i class="fas fa-magic"></i> Tạo Mẫu
+                                </button>
+                            </div>
+                            <small>✨ Tạo nhanh với username, sau đó chỉnh sửa thông tin</small>
+                        </div>
+                        <div class="music-library">
+                            <h3><i class="fas fa-headphones"></i> Thư Viện Nhạc</h3>
+                            <div id="musicList" class="music-list">
+                                <div class="loading-small">📁 Đặt file MP3 vào thư mục music/</div>
+                            </div>
+                            <small>🎵 Hỗ trợ MP3, WAV, OGG - Click vào bài hát để chọn</small>
+                        </div>
+                        <div class="selected-preview" id="selectedMusicPreview" style="display: none;">
+                            <div class="preview-header">
+                                <i class="fas fa-music"></i>
+                                <span>Nhạc đã chọn</span>
+                                <button type="button" class="remove-btn" onclick="clearSelectedMusic()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div class="music-info">
+                                <i class="fas fa-play-circle"></i>
+                                <span id="selectedMusicName"></span>
+                            </div>
+                        </div>
+                        <input type="hidden" id="musicPath" value="">
+                    </div>
+                </div>
+                <div class="manage-section">
+                    <div class="manage-header">
+                        <h3><i class="fas fa-list-heart"></i> Danh Sách Chuỗi Tri Ân Đã Tạo</h3>
+                        <span id="chainCount" class="count-badge">0</span>
+                    </div>
+                    <div id="chainsList" class="chains-list"></div>
+                    <small style="display: block; margin-top: 15px; text-align: center; color: var(--gray);">
+                        <i class="fas fa-info-circle"></i> Click vào icon mắt để xem, icon thùng rác để xóa
+                    </small>
+                </div>
+            </div>
+        </div>
+        
+        <div id="floatingMusic" class="floating-music" style="display: none;">
+            <div class="music-wave">
+                <span></span><span></span><span></span>
+            </div>
+            <button id="toggleMusicBtn" class="music-btn">
+                <i class="fas fa-play"></i>
+            </button>
+        </div>
+        
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="copyright">
+                    <i class="fas fa-crown"></i>
+                    <span>Designed with <i class="fas fa-heart"></i> by <strong>DarknessGod</strong></span>
+                </div>
+            </div>
+        </footer>
+    </div>
+    
+    <audio id="bgAudio" preload="none"></audio>
+    <script src="script.js"></script>
+    <script>
+        // additional micro interactions
+        document.querySelectorAll('button, .music-item').forEach(el => {
+            el.addEventListener('click', (e) => {
+                if(!el.classList.contains('no-ripple')) {
+                    let ripple = document.createElement('span');
+                    ripple.classList.add('ripple-effect');
+                    ripple.style.position = 'absolute';
+                    ripple.style.borderRadius = '50%';
+                    ripple.style.backgroundColor = 'rgba(255,255,255,0.3)';
+                    ripple.style.pointerEvents = 'none';
+                    ripple.style.transform = 'scale(0)';
+                    ripple.style.animation = 'rippleAnim 0.5s linear';
+                    const rect = el.getBoundingClientRect();
+                    ripple.style.width = ripple.style.height = Math.max(rect.width, rect.height) + 'px';
+                    ripple.style.left = (e.clientX - rect.left - parseInt(ripple.style.width)/2) + 'px';
+                    ripple.style.top = (e.clientY - rect.top - parseInt(ripple.style.height)/2) + 'px';
+                    el.style.position = 'relative';
+                    el.style.overflow = 'hidden';
+                    el.appendChild(ripple);
+                    setTimeout(() => ripple.remove(), 500);
+                }
+            });
+        });
+        const styleRipple = document.createElement('style');
+        styleRipple.innerHTML = `@keyframes rippleAnim { to { transform: scale(4); opacity: 0; } }`;
+        document.head.appendChild(styleRipple);
+    </script>
+    <script>
+        // integrate with existing logic, keep all original JS classes but ensure no conflicts (using original script.js logic)
+        // The script.js already loaded. We just keep enhancements. However to ensure flame particles background also enhanced
+        (function() {
+            // override toast style enhancer
+            if(window.app && window.app.ui && window.app.ui.showToast) {
+                const origToast = window.app.ui.showToast;
+                window.app.ui.showToast = function(msg) {
+                    origToast.call(this, msg);
+                    let toast = document.getElementById('toast');
+                    if(toast) toast.style.background = 'rgba(0,0,0,0.9)';
+                }
+            }
+            // add animated gradient border for cards on hover
+            const cards = document.querySelectorAll('.form-card, .info-card');
+            cards.forEach(c => {
+                c.addEventListener('mouseenter', () => {
+                    c.style.borderImage = 'linear-gradient(135deg, var(--primary), var(--secondary)) 1';
+                    c.style.borderImageSlice = 1;
+                });
+                c.addEventListener('mouseleave', () => {
+                    c.style.borderImage = 'none';
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
